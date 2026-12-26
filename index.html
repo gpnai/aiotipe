@@ -1,23 +1,781 @@
+
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <title>Home</title>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <!--
-      Need a visual blank slate?
-      Remove all code in `styles.css`!
-    -->
-    <link rel="stylesheet" href="styles.css" />
-    <script type="module" src="script.js"></script>
-  </head>
-  <body>
-    <nav>
-      <a href="/" aria-current="page">Home</a>
-      <a href="/page2.html">Other page</a>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="4gwhawLYRVvx7eXaZ-FAymuvUw9jK_cRb-GuMqQ-IGg" />
+  <title>2027 제네시스 GV60 마그마 보험료 계산·할인 가이드</title>
+  <meta name="description" content="2027년 기준 제네시스 GV60 마그마 보험료 산정 구조, 차량모델등급·가입경력 인정, 전기차 특약 할인율 및 자기부담금 손익분기점 시뮬레이션을 정리했습니다." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:title" content="2027 제네시스 GV60 마그마 보험료 계산·할인 가이드" />
+  <meta property="og:description" content="2027년 기준 제네시스 GV60 마그마 보험료 산정 구조, 차량모델등급·가입경력 인정, 전기차 특약 할인율 및 자기부담금 손익분기점 시뮬레이션을 정리했습니다." />
+  <meta property="article:published_time" content="2026-12-26T00:00:00+09:00" />
+  <meta property="article:modified_time" content="2026-12-26T00:00:00+09:00" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --surface-accent: #fff7ed;
+      --border: #e2e8f0;
+      --border-accent: #fdba74;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #c2410c;
+      --primary-dark: #9a3412;
+      --max-w: 880px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      line-height: 1.72;
+      color: var(--text);
+      background: var(--bg);
+      word-break: keep-all;
+    }
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3rem;
+    }
+    header.page-header {
+      border-bottom: 2px solid var(--text);
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.25rem;
+      font-size: 0.875rem;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+    h1 {
+      font-size: clamp(1.55rem, 3.2vw, 2.15rem);
+      line-height: 1.3;
+      margin: 0 0 0.75rem;
+      letter-spacing: -0.02em;
+    }
+    h2 {
+      font-size: 1.35rem;
+      line-height: 1.38;
+      margin: 2.5rem 0 0.85rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid var(--border);
+      letter-spacing: -0.015em;
+    }
+    h3 {
+      font-size: 1.1rem;
+      line-height: 1.45;
+      margin: 1.65rem 0 0.55rem;
+      color: #1e293b;
+    }
+    p { margin: 0 0 0.9rem; }
+    ul, ol { margin: 0 0 1rem; padding-left: 1.35rem; }
+    li { margin-bottom: 0.35rem; }
+    .bluf-box {
+      background: var(--surface-accent);
+      border-left: 4px solid var(--primary);
+      padding: 1rem 1.15rem;
+      border-radius: 0 8px 8px 0;
+      margin: 1.25rem 0 1.5rem;
+    }
+    .bluf-title {
+      display: block;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 0.35rem;
+      font-size: 0.95rem;
+    }
+    nav.toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 2rem;
+    }
+    nav.toc strong {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-size: 0.95rem;
+    }
+    nav.toc ol {
+      margin: 0;
+      padding-left: 1.25rem;
+      font-size: 0.93rem;
+    }
+    nav.toc a {
+      color: var(--text);
+      text-decoration: none;
+    }
+    nav.toc a:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 1rem 0 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+      font-size: 0.92rem;
+      background: #fff;
+    }
+    caption {
+      caption-side: top;
+      text-align: left;
+      font-weight: 700;
+      font-size: 0.93rem;
+      padding: 0.75rem 0.9rem;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+    }
+    th, td {
+      padding: 0.7rem 0.85rem;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f1f5f9;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: none; }
+    dl {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.2rem;
+      margin: 1rem 0 1.5rem;
+    }
+    dt {
+      font-weight: 700;
+      margin-top: 0.75rem;
+      color: #1e293b;
+    }
+    dt:first-child { margin-top: 0; }
+    dd {
+      margin: 0.25rem 0 0;
+      color: #334155;
+      font-size: 0.95rem;
+    }
+    .sim-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.15rem 1.25rem;
+      margin: 1.25rem 0;
+      background: #fff;
+    }
+    .sim-card h3 {
+      margin-top: 0;
+      color: var(--primary-dark);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      background: #ffedd5;
+      color: var(--primary-dark);
+      margin-right: 0.4rem;
+    }
+    .check-note {
+      background: #f1f5f9;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.9em;
+      font-weight: 600;
+      color: #334155;
+    }
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+      padding: 0.85rem 0;
+    }
+    .faq-item:last-child { border-bottom: none; }
+    footer.page-footer {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+    @media (max-width: 640px) {
+      .container { padding: 1rem 0.95rem 2.25rem; }
+      h2 { font-size: 1.22rem; }
+      table { font-size: 0.86rem; }
+      th, td { padding: 0.6rem 0.65rem; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "#webpage",
+        "name": "2027 제네시스 GV60 마그마 보험료 계산·할인 가이드",
+        "description": "2027년 기준 제네시스 GV60 마그마 보험료 산정 구조, 차량모델등급·가입경력 인정, 전기차 특약 할인율 및 자기부담금 손익분기점 시뮬레이션을 정리했습니다.",
+        "inLanguage": "ko",
+        "datePublished": "2026-12-26",
+        "dateModified": "2026-12-26",
+        "mainEntity": {
+          "@id": "#article"
+        }
+      },
+      {
+        "@type": "Article",
+        "@id": "#article",
+        "isPartOf": {
+          "@id": "#webpage"
+        },
+        "headline": "2027 제네시스 GV60 마그마 보험료 산정 구조·전기차 특약·실전 시뮬레이션 총정리",
+        "description": "2027년 기준 제네시스 GV60 마그마 보험료 산정 구조, 차량모델등급·가입경력 인정, 전기차 특약 할인율 및 자기부담금 손익분기점 시뮬레이션을 정리했습니다.",
+        "inLanguage": "ko",
+        "datePublished": "2026-12-26",
+        "dateModified": "2026-12-26",
+        "about": {
+          "@type": "Thing",
+          "name": "제네시스 GV60 마그마 자동차보험"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "#faq",
+        "isPartOf": {
+          "@id": "#webpage"
+        },
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "제네시스 GV60 마그마 보험료가 일반 GV60보다 비싼 이유는 무엇인가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "제네시스 GV60 마그마는 차량기준가액이 9,657만 원에서 9,788만 원 이상(옵션 추가 시 1억 원 초과 가능)으로 일반 GV60보다 높아 자기차량손해 기본보험료가 상승하며, 합산 최고출력 448kW(부스트 478kW) 고성능 전용 부품과 광폭 21인치 타이어·전자제어 서스펜션·ADAS 센서 보정 비용으로 사고 1건당 평균 손해액 부담이 크기 때문입니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "제네시스 GV60 마그마의 보험개발원 차량모델등급은 몇 등급인가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "제네시스 GV60 마그마의 세부 모델별 차량모델등급은 2026년 1월 출시 이후 손해율 반영 및 분기별 공시에 따라 변동되므로 [직접 확인 필요: 보험개발원 차량모델등급 조회]를 통해 확인해야 합니다. 차량모델등급은 1등급부터 26등급까지 나뉘며, 등급이 높을수록 자차 보험료가 낮아집니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "전기자동차 화재안심보험이 시행되면 대물배상 10억 원 특약은 줄여도 되나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "아니요, 전기자동차 화재안심보험이 시행되더라도 대물배상 10억 원 이상 특약은 유지해야 합니다. 2026년 7월 시행된 전기자동차 화재안심보험은 최초 등록 후 10년 이내 전기차의 주차·충전 중 화재로 인한 제3자 대물피해(사고당 최대 150억 원)만 보장하므로, 주행 중 다중 추돌이나 고가 수입차 파손·인명피해·자차 손해는 기존 자동차보험 대물배상 한도로 방어해야 합니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "GV60 마그마 배터리 파손 시 자차보험만으로 교체 비용을 100% 보상받나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "일반 자기차량손해 담보만으로는 구동용 배터리 교체 시 사용 연한에 따른 감가상각 금액이 공제되어 차주 본인 부담금이 발생합니다. 84.0kWh 고전압 배터리 파손 시 감가상각 없이 새 부품 가격을 보상받으려면 전기차 배터리 신품가액(전액) 보상 특약에 별도 가입해야 하며, 총수리비가 차량 보험가액을 넘으면 보험가액 한도 내에서 지급됩니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "부모님과 공동명의로 지분을 99대 1로 나누면 보험료가 더 저렴해지나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "자동차등록원부상 공동명의 지분 비율(99대 1 또는 50대 50) 자체는 보험료를 낮추지 않으며, 보험계약상 기명피보험자 1인을 무사고 경력이 풍부한 부모님으로 지정해야 보험료가 절감됩니다. 또한 함께 운전하는 자녀나 배우자는 가입경력인정자(종피보험자, 최대 2명)로 별도 등록해야 향후 본인 단독 명의 가입 시 최대 3년의 가입·무사고 경력을 인정받을 수 있습니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "자차 수리비가 200만 원 이하이면 다음 해 보험료 할증이 전혀 없나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "물적사고 할증기준금액 200만 원 이하의 자차 사고라도 다음 해 갱신 보험료가 인상될 수 있습니다. 지급 보험금이 200만 원 이하이면 사고점수 0.5점이 부여되어 등급 할증(1점 기준)은 유예되지만, 사고 크기와 무관하게 직전 1년·3년 사고 건수를 반영하는 사고건수별 특성요율 할증과 무사고 할인 혜택 상실이 동시에 적용되기 때문입니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "가족이나 지인이 오늘 당장 내 GV60 마그마를 운전하려면 특약 변경 시 효력이 바로 생기나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "일반적인 운전자 범위 변경이나 단기운전자확대특약은 변경 신청 및 차액 보험료를 납입한 당일 24시(다음 날 0시)부터 보장이 개시되므로 당일 즉시 운전 시 무보험 상태가 됩니다. 오늘 당장 다른 사람이 운전해야 한다면 실시간 임시운전자특약을 지원하는지 확인하거나, 운전자가 직접 가입 즉시 효력이 발생하는 원데이자동차보험을 이용해야 합니다."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <div class="meta-bar">
+        <span>적용 대상: 2027년도 자동차보험 가입·갱신 기준</span>
+        <span>확인 기준일: <time datetime="2026-12-26" data-auto-date="latest">2026년 12월 26일</time></span>
+      </div>
+      <h1>2027 제네시스 GV60 마그마 보험료 산정 구조와 할인·할증 완벽 가이드</h1>
+      <div class="bluf-box" role="region" aria-label="핵심 요약">
+        <span class="bluf-title">핵심 결론 (Executive Summary)</span>
+        <p>제네시스 GV60 마그마는 약 9,788만 원대 차량기준가액(개별소비세 5% 기준)과 합산 최고출력 448kW(부스트 478kW) 고성능 전용 부품 구조로 인해 일반 GV60 대비 자기차량손해 기본보험료 비중이 높습니다. 따라서 가입경력 인정제도(최대 3년·무사고 경력 포함), 마일리지·안전운전 점수(UBI)·첨단안전장치 특약 조합으로 기본 요율을 낮추고, 84.0kWh 배터리 신품가액 특약과 대물배상 10억 원 이상 한도를 병행해 대형 수리비 및 배상 공백을 방어하는 설계가 핵심입니다.</p>
+      </div>
+    </header>
+
+    <nav class="toc" aria-label="문서 목차">
+      <strong>문서 목차</strong>
+      <ol>
+        <li><a href="#sec-vehicle">제네시스 GV60 마그마 제원과 보험료 상승 요인</a></li>
+        <li><a href="#sec-formula">연령·운전경력·무사고 등급 기반 보험료 산정 구조</a></li>
+        <li><a href="#sec-riders">2027년 주요 할인 특약 및 전기차 전용 특약 비교표</a></li>
+        <li><a href="#sec-dispute">실무 분쟁이 잦은 예외 기준과 2027년 최신 제도 근거</a></li>
+        <li><a href="#sec-simulation">조건 변경 전·후 실전 시뮬레이션 3선</a></li>
+        <li><a href="#sec-faq">자주 묻는 질문 (FAQ)</a></li>
+      </ol>
     </nav>
+
     <main>
-      <h1>Home page</h1>
+      <article>
+        <section id="sec-vehicle">
+          <h2>1. 제네시스 GV60 마그마 제원과 보험료 상승 요인</h2>
+          <p>제네시스 GV60 마그마는 2026년 1월 국내 출시된 브랜드 최초의 고성능 전기차로, 차량기준가액이 9,657만~9,788만 원(유료 선택품목 추가 시 1억 원 이상)에 달해 자기차량손해 담보 기본보험료가 일반 전기차보다 높게 책정됩니다. 여기에 21인치 광폭 타이어·전자제어 서스펜션(ECS)·고전압 배터리 하부 보호 구조 등 고가 전용 부품이 결합되어 사고 시 수리비 단가가 상승하는 구조를 가집니다.</p>
+
+          <div class="table-wrap">
+            <table>
+              <caption>제네시스 GV60 마그마 주요 공시 제원 및 자동차보험 요율 영향 비교</caption>
+              <thead>
+                <tr>
+                  <th scope="col">구분 항목</th>
+                  <th scope="col">제네시스 GV60 마그마 기준 사양</th>
+                  <th scope="col">보험료 및 보상 산정 영향</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>출시 및 가격(단일 트림)</td>
+                  <td>2026년 1월 출시 / 9,657만 원(개소세 3.5%) → 9,788만 원(개소세 5% 기준)</td>
+                  <td>차량기준가액이 약 1억 원에 근접해 자기차량손해(자차) 기본보험료 비중 확대</td>
+                </tr>
+                <tr>
+                  <td>모터 출력 및 토크</td>
+                  <td>기본 합산 448kW(609ps) / 부스트 모드 478kW(650ps), 최대토크 740~790Nm</td>
+                  <td>표준약관 대차료 산정 시 390kW 이상 고출력 전기차로 분류되어 3,500cc급 대차 기준 적용</td>
+                </tr>
+                <tr>
+                  <td>구동용 배터리</td>
+                  <td>84.0kWh 리튬이온 배터리(복합 주행거리 346km, 공차중량 2,250kg)</td>
+                  <td>하부 충격 시 배터리 진단·교체 비용이 크며 자차 수리 시 감가상각 공제 여부 중요</td>
+                </tr>
+                <tr>
+                  <td>섀시·전용 외장</td>
+                  <td>275/35R21 광폭 썸머 타이어, 전륜 4P 모노블럭 브레이크, 전용 ECS·에어로 파츠</td>
+                  <td>경미한 접촉·연석 충격에도 휠·타이어·서스펜션·캘리퍼 교체 공임이 일반형 대비 증가</td>
+                </tr>
+                <tr>
+                  <td>첨단안전장치(ADAS)</td>
+                  <td>전방 충돌방지 보조 2, 차로 이탈방지 보조, 후측방 충돌방지 보조, 페달 오조작 안전 보조 기본 탑재</td>
+                  <td>첨단안전장치 할인 특약 적용에 유리하나, 범퍼 파손 시 레이더·카메라 재보정 비용 추가</td>
+                </tr>
+                <tr>
+                  <td>보험개발원 차량모델등급</td>
+                  <td><span class="check-note">[직접 확인 필요: 보험개발원 차량모델등급 조회]</span> (1~26등급 체계)</td>
+                  <td>일반 GV60 등급과 분리 산정될 수 있으며 분기별 손해율에 따라 자차 요율 변동</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>보험개발원의 자동차보험 사고 통계 분석에 따르면 전기차의 사고 1건당 평균 손해액(약 341만 원)은 내연기관차(약 196만 원) 대비 약 1.7배 높고, 화재·폭발 사고 평균 손해액(약 1,668만 원)도 내연기관차(약 726만 원)의 2배를 넘습니다. 따라서 제네시스 GV60 마그마는 차량가액 자체뿐만 아니라 부품·센서 보정비 리스크까지 요율에 반영되므로 가입 단계의 특약 설계가 보험료 격차를 크게 좌우합니다.</p>
+        </section>
+
+        <section id="sec-formula">
+          <h2>2. 연령·운전경력·무사고 등급 기반 보험료 산정 구조</h2>
+          <p>개인용 자동차보험료는 차량 기준 기본보험료에 운전자 범위·연령 특약요율, 가입경력요율, 우량할인·불량할증등급(1Z~29P), 직전 1년·3년 사고건수요율 및 각종 할인특약 요율을 순차 곱하여 산출됩니다. 특히 신규 가입자는 최초 11Z 등급과 1년 미만 가입경력요율(참조순보험요율 기준 100.0%)이 적용되므로, 운전경력 인정 여부에 따라 첫해 체감 보험료가 크게 달라집니다.</p>
+
+          <div class="table-wrap">
+            <table>
+              <caption>자동차보험 가입경력요율 및 할인·할증 등급 핵심 산정 기준 (참조순보험요율·제도 기준)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">요율 항목</th>
+                  <th scope="col">세부 구간 및 적용 원리</th>
+                  <th scope="col">보험료 영향 및 주의사항</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>보험가입경력요율<br />(최대 3년 인정)</td>
+                  <td>1년 미만 100.0% / 1년 이상 79.7% / 2년 이상 72.7% / 3년 이상 71.1%</td>
+                  <td>3년 이상 경력 인정 시 1년 미만 대비 가입경력요율이 약 28.9% 낮아짐(보험사별 세부 요율 상이)</td>
+                </tr>
+                <tr>
+                  <td>우량할인·불량할증등급<br />(1Z~29P, 총 29등급)</td>
+                  <td>최초 가입 11Z 시작, 무사고 1년마다 1등급 상향(최고 29P), 사고 점수 1점당 1등급 하락</td>
+                  <td>1등급 하락(할증) 시 통상 약 5~7%대 인상 요인 발생, 2027년 1월부터 보험사별 등급 적용률 일부 조정 공시</td>
+                </tr>
+                <tr>
+                  <td>사고건수별 특성요율<br />(직전 1년·3년)</td>
+                  <td>사고 금액 크기와 무관하게 직전 1년 및 직전 3년간 발생한 사고 건수 집계</td>
+                  <td>물적사고 할증기준금액 이하(0.5점) 1건이라도 사고 건수로 잡혀 갱신 시 할증 또는 무사고 할인 소멸 가능</td>
+                </tr>
+                <tr>
+                  <td>고액 자차 가산점수<br />(1억 원 초과 사고)</td>
+                  <td>자기차량손해 지급보험금이 1억 원을 초과하는 사고 발생 시 사고점수 1점 추가 가산</td>
+                  <td>옵션 포함 차량가액이 1억 원에 육박하거나 초과하는 GV60 마그마 전손급 사고 시 등급 하락 폭 확대 유의</td>
+                </tr>
+                <tr>
+                  <td>경력단절 재가입 완화<br />(3년 이상 미가입 후 재가입)</td>
+                  <td>직전 계약 15~29등급 우량 가입자가 3년 이상 공백 후 재가입 시 전 등급에서 3등급만 할증</td>
+                  <td>기존 11등급 일괄 초기화 폐지로 장기 무사고 경력자의 재가입 부담 완화</td>
+                </tr>
+                <tr>
+                  <td>교통법규위반경력요율</td>
+                  <td>음주·마약·약물·무면허·신호위반·속도위반 등 중대 위반 이력 반영</td>
+                  <td>중대 위반 시 최고 20% 할증(보험사별 특별할증 별도) 및 마약·약물·무면허 동승자 보상 감액 기준 적용</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>2-1. 운전자 범위·연령 한정과 가입경력 인정의 결합 원리</h3>
+          <p>운전자 범위를 '누구나 운전'에서 '기명피보험자 1인 한정'으로 좁히고 만 26세·30세·35세 등 실제 운전 가능 연령에 맞춰 연령 한정 특약을 설정하면 단일 항목 중 가장 큰 폭의 요율 인하가 이루어집니다. 만 19~34세 청년층이나 사회초년생이 부모 명의 차량에 종피보험자(최대 2명)로 등록되어 운전한 기간, 군 운전병 복무 기간, 장기렌터카 이용 기간은 본인 명의 보험 가입 시 합산 최대 3년까지 가입경력으로 인정받으며, 등록 기간 중 전체 피보험자 무사고 조건을 충족하면 무사고 경력까지 함께 인정받을 수 있습니다.</p>
+        </section>
+
+        <section id="sec-riders">
+          <h2>3. 2027년 주요 할인 특약 및 전기차 전용 특약 비교표</h2>
+          <p>자동차보험 할인 특약은 계약 시 자동으로 적용되지 않으므로 다이렉트 가입 또는 갱신 단계에서 가입자가 직접 선택하고 증빙 조건을 충족해야 합니다. 제네시스 GV60 마그마는 전방 충돌방지·차로 이탈방지·커넥티드 시스템이 기본 장착되어 첨단장치 계열 할인에 유리하며, 전기차 전용 특약으로 배터리·견인·충전 위험을 보완해야 합니다.</p>
+
+          <div class="table-wrap">
+            <table>
+              <caption>자동차보험 주요 할인 특약 및 전기차 전용 특약 요건·할인율 범위 (2026~2027년 주요 손해보험사 공시 기준)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">특약 구분</th>
+                  <th scope="col">주요 적용 요건 및 증빙</th>
+                  <th scope="col">통상 할인율 범위 / 보상 핵심</th>
+                  <th scope="col">중복·제한 유의사항</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>마일리지(주행거리)<br />특약 (후정산/월정산)</td>
+                  <td>개시·종료 시점 계기판 사진 제출 또는 커넥티드카 자동 연동</td>
+                  <td>연 1,000km 이하 최대 40~45.9%<br />연 5,000km 이하 약 23~30.1%<br />연 10,000km 이하 약 12~18.8%</td>
+                  <td>전기·수소차 우대 구간 운영하는 보험사 존재 / 초과 주행 시 할증 없음(사진 미제출 시 환급 0원)</td>
+                </tr>
+                <tr>
+                  <td>안전운전 점수(UBI)<br />특약</td>
+                  <td>티맵·네이버지도·커넥티드카 최근 6개월 500km 이상 주행 및 70~76점 이상</td>
+                  <td>점수·연령·범위별 약 0.3~30.5%<br />(95점 이상 고득점 시 20%대 중후반)</td>
+                  <td>내비·커넥티드 UBI 특약 간 중복 불가(택1) / 기명피보험자 본인 점수만 인정</td>
+                </tr>
+                <tr>
+                  <td>첨단안전장치<br />장착 할인 특약</td>
+                  <td>전방충돌방지·차로이탈방지·어라운드뷰·페달 오조작 방지 등 출고 시 장착</td>
+                  <td>장치 개수·연식·연령에 따라 약 0.1~24.1%</td>
+                  <td>출고 장착 원칙(사후 장착 제외) / GV60 마그마 기본 사양의 보험사별 인정 개수 확인 필수</td>
+                </tr>
+                <tr>
+                  <td>커넥티드카 &amp;<br />블랙박스 특약</td>
+                  <td>사고통보장치(제네시스 커넥티드) 개통 / 차량용 블랙박스 상시 장착 사진</td>
+                  <td>커넥티드카 약 3.5~5.5%<br />블랙박스 약 0.7~6.5%</td>
+                  <td>커넥티드카 안전운전 특약과 커넥티드 일반 특약 중복 여부는 보험사별 상이</td>
+                </tr>
+                <tr>
+                  <td>자녀할인 &amp;<br />생활습관 특약</td>
+                  <td>태아 또는 만 13~15세 이하 자녀(1인·부부 한정 위주) / 대중교통·걸음수 실적</td>
+                  <td>자녀 약 0.6~24.4%(다자녀 포함)<br />대중교통·걸음수 약 2~10%</td>
+                  <td>자녀운전자 한정 가입 시 자녀할인·UBI 특약이 제외되는 보험사 약관 유의</td>
+                </tr>
+                <tr>
+                  <td>전기차 배터리<br />신품가액 보상 특약</td>
+                  <td>자기차량손해 담보 가입 차량(통상 최초 등록 후 10년 이하)</td>
+                  <td>사고로 구동 배터리 교체 시 연식별 감가상각 없이 신품 가액 보상</td>
+                  <td>총수리비가 차량 보험가액 초과 시 보험가액 한도 보상 / 배터리 자연 성능 저하는 제외</td>
+                </tr>
+                <tr>
+                  <td>충전 중 위험 &amp;<br />긴급견인 확대 특약</td>
+                  <td>자기신체사고·자동차상해(충전 중 위험 특약 포함) / 긴급출동 확장</td>
+                  <td>충전 중 감전·화재·폭발 인명피해 보상 / 평판형 견인 거리 50~100km 이상 확대</td>
+                  <td>전기차는 구동축 구조상 어부바(평판형) 견인이 필수이며 기본 10km 초과 시 거리가산비 발생</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="sec-dispute">
+          <h2>4. 실무 분쟁이 잦은 예외 기준과 2027년 최신 제도 근거</h2>
+          <p>제네시스 GV60 마그마처럼 차량가액이 높고 고출력 모터가 탑재된 전기차는 가입 당시 세부 조건 설정에 따라 사고 처리 시 자기부담금, 대차 등급, 할증 분기점에서 예상치 못한 분쟁이 발생하기 쉽습니다. 아래 5가지 예외 기준과 2027년 적용 법·제도 변화를 사전에 점검해야 보장 공백을 막을 수 있습니다.</p>
+
+          <dl>
+            <dt>① 세부 트림·차량기준가액과 자차 보험가액 차이</dt>
+            <dd>일반 GV60(스탠다드·퍼포먼스)과 달리 제네시스 GV60 마그마는 단일 트림(개별소비세 5% 기준 9,788만 원)에 전용 파츠와 유료 옵션(경량 단조 휠 등) 추가 여부에 따라 차량기준가액이 달라집니다. 부속품 가액을 누락하면 전손·대규모 수리 시 보상 한도가 줄어들므로 출고 사양을 정확히 반영해야 하며, 자차 전손·배터리 교체 시에도 약관상 해당 시점의 차량 보험가액이 보상 상한선이 됩니다.</dd>
+
+            <dt>② 단독 명의 vs 공동명의 및 경력 인정 기준</dt>
+            <dd>차량 등록원부상 공동명의 지분 비율(예: 부모 99%·자녀 1% 또는 부부 50%·50%)은 보험료 할인에 직접 영향을 주지 않으며, 보험증권상 <strong>기명피보험자 1인</strong>의 등급과 연령이 보험료를 결정합니다. 공동명의자 중 무사고 경력이 긴 사람을 기명피보험자로 지정하고 나머지 공동명의자 또는 가족을 가입경력인정자(종피보험자, 최대 2명)로 등록해야 경력이 인정됩니다. 단, 경력인정 등록만으로 운전이 허용되는 것은 아니므로 운전자 범위 한정 특약에도 반드시 포함되어야 합니다.</dd>
+
+            <dt>③ 자차 자기부담금 20% 정률제와 최소·최대 한도 구조</dt>
+            <dd>자기차량손해 자기부담금 비율을 20%로 선택하면 최소 자기부담금은 선택한 물적사고 할증기준금액의 10%(50만 원 선택 시 5만 원, 100만 원 시 10만 원, 150만 원 시 15만 원, 200만 원 시 20만 원)로 연동되며, 최대 한도는 통상 50만 원으로 고정됩니다. 즉 할증기준 200만 원·자기부담금 20% 조건에서는 수리비 100만 원 이하일 때 20만 원 정액, 100만~250만 원 구간은 수리비의 20%, 250만 원 초과 시에는 50만 원 상한을 부담합니다.</dd>
+
+            <dt>④ 고출력 전기차 수리 시 대차료(렌트) 기준과 할증 분기점</dt>
+            <dd>금융감독원 자동차보험 표준약관 대물배상 지급기준에 따라 배기량이 없는 전기차의 대차료는 모터 출력을 기준으로 산정합니다. 제네시스 GV60 마그마는 기본 합산 출력이 448kW로 <strong>모터 출력 390kW 이상 고출력 전기차</strong>에 해당하므로, 상대방 과실 사고로 대차를 받을 때 내연기관 초대형(배기량 3,500cc 수준) 동급 최저 통상 요금 기준으로 대차료를 청구할 수 있습니다. 반면 본인 과실 자차 수리 시 렌트비는 대차료 지원 특약을 별도 가입한 경우에만 지급됩니다.</dd>
+
+            <dt>⑤ 보험 계약 중도 변경(운전자 추가·연령 하향) 효력 발생 시점</dt>
+            <dd>이미 유지 중인 자동차보험의 운전자 범위를 확대하거나 단기운전자확대특약을 추가할 때, 보장 효력은 차액 보험료를 납입한 시점이 아니라 <strong>변경 신청 당일 24시(익일 0시)</strong>부터 개시되는 것이 원칙입니다(신차 최초 가입 및 의무보험 대인배상Ⅰ, 실시간 임시운전자특약 등 일부 상품 예외). 당일 낮에 특약을 변경하고 같은 날 오후에 운전하다 사고가 나면 면책 분쟁이 발생하므로 최소 하루 전 변경을 완료해야 합니다.</dd>
+          </dl>
+
+          <h3>4-1. 2027년도 적용 핵심 제도·법령 근거</h3>
+          <p>2027년 가입·갱신 계약에는 2026년 하반기 확정·시행된 전기차 화재 안전망과 경상환자 보상 합리화 기준, 그리고 2027년 2분기 시행을 목표로 추진되는 약관 개선 사항이 순차적으로 반영됩니다.</p>
+          <ul>
+            <li><strong>전기자동차 화재안심보험 (기후에너지환경부·2026년 7월 1일 시행):</strong> 최초 등록 후 만 10년 이내 전기차가 주차 또는 충전 중 발생한 화재(원인 미상 포함)로 주변 차량·건물 등 제3자 재산 피해를 입히면 사고당 최대 150억 원(연간 450억 원)을 우선 보상합니다. 정부와 참여 제작·수입사가 재원을 분담해 차주 추가 가입·비용 부담이 0원이지만, 발화 차량 자체 손해와 인명피해는 제외되므로 기존 자차·대인·대물 담보와 상호 보완 관계입니다.</li>
+            <li><strong>경상환자 '8주 룰' 및 향후치료비 개선 (자동차손해배상 보장법 시행규칙 및 금융감독원 자동차보험 표준약관·2026년 9월 개정):</strong> 상해 12~14급 경상환자가 8주를 초과해 치료할 경우 의료적 치료 필요성 심사를 거치며, 관행적 향후치료비 지급 대상을 중상환자(1~11급) 중심으로 정비해 전체 가입자의 손해율 급등을 억제합니다.</li>
+            <li><strong>2027년 보험약관 개선방안 (금융감독원·2026년 12월 발표, 2027년 2~3분기 순차 적용 목표):</strong> 교통사고로 직접 훼손된 소지품 보상 예시에 스마트워치를 명시하고, 대물배상 견인비 인정 범위를 사고 장소 동일 시·군·구 내 가까운 정비공장(불가 시 인접 시·군·구 또는 합의 공장)으로 명확화하며, 가입한 특약만 수록하는 맞춤형 약관 체계로 전환됩니다.</li>
+          </ul>
+        </section>
+
+        <section id="sec-simulation">
+          <h2>5. 조건 변경 전·후 실전 시뮬레이션 3선</h2>
+          <p>제네시스 GV60 마그마의 개별 보험사 확정 원 단위 보험료는 개인의 나이·등급·거주지·보험사 손해율에 따라 실시간 변동되므로, 아래 시뮬레이션은 확인된 공식 요율 비율(%)과 기준 지수(<code>100.0</code>) 모델을 적용해 조건 변경 전·후의 구조적 차이를 검증합니다. 실제 납입 금액은 <span class="check-note">[직접 확인 필요: 손해보험사 다이렉트 견적 비교]</span>를 통해 산출해야 합니다.</p>
+
+          <div class="sim-card">
+            <h3><span class="badge">시뮬레이션 1</span> 첫차 기준: 부모님 차량 가입경력 인정제도 등록 전 vs 후</h3>
+            <p>가입경력 인정제도를 활용해 3년의 가입경력과 무사고 경력을 동시에 인정받으면, 최초 가입 기준 지수(100.0) 대비 체감 보험료 지수가 약 53.9 수준(금융감독원 표준 사례 기준 46.1% 절감 구조)까지 낮아집니다.</p>
+            <ul>
+              <li><strong>전제 조건:</strong> 만 28세 사회초년생, 제네시스 GV60 마그마 단독 명의 최초 가입, 기명 1인 한정, 만 26세 이상 한정, 차량모델등급 <span class="check-note">[직접 확인 필요: 보험개발원 차량모델등급 조회]</span>, 과거 부모님 명의 차량(전 운전자 무사고) 종피보험자 3년 등록 여부 비교.</li>
+            </ul>
+            <div class="table-wrap">
+              <table>
+                <caption>시뮬레이션 1: 첫차 신규 가입 시 가입경력 인정제도 적용 전·후 요율 지수 비교</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">비교 항목</th>
+                    <th scope="col">변경 전 (경력 미등록)</th>
+                    <th scope="col">변경 후 A (가입경력 3년만 인정)</th>
+                    <th scope="col">변경 후 B (가입+무사고 경력 3년 인정)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>보험가입경력요율</td>
+                    <td>1년 미만 (참조요율 100.0%)</td>
+                    <td>3년 이상 (참조요율 71.1%)</td>
+                    <td>3년 이상 (참조요율 71.1%)</td>
+                  </tr>
+                  <tr>
+                    <td>할인·할증 등급</td>
+                    <td>11Z (초기 기본 등급)</td>
+                    <td>11Z (경력만 인정 시 등급 유지)</td>
+                    <td>무사고 3년 반영 상향(14Z 수준 효과)</td>
+                  </tr>
+                  <tr>
+                    <td>예상 상대 보험료 지수</td>
+                    <td><strong>100.0</strong> (기준점)</td>
+                    <td><strong>약 71.1</strong> (-28.9% 수준)</td>
+                    <td><strong>약 53.9</strong> (금감원 예시 기준 -46.1% 수준)</td>
+                  </tr>
+                  <tr>
+                    <td>실무 핵심 체크</td>
+                    <td>가입 시 누락했더라도 보험기간 중·만기 후 사후 경력인정 신청·환급 가능</td>
+                    <td>군 운전병·장기렌터카 경력은 가입경력은 인정되나 무사고 경력은 제외됨</td>
+                    <td>부모 보험 기간 내 다른 가족이 낸 사고 이력이 있으면 무사고 경력 인정 제한</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="sim-card">
+            <h3><span class="badge">시뮬레이션 2</span> 대물배상 한도: 2억 원 vs 10억 원 설정 시 배상 방어력 비교</h3>
+            <p>제네시스 GV60 마그마 운전자가 대물배상 한도를 2억 원에서 10억 원으로 상향해도 연간 추가 비용은 전체 보험료 대비 극소폭(지수 약 0.5~1.5p 이내)에 그치지만, 주행 중 고가 차량 다중 추돌 시 개인 파산 위험을 막는 배상 한도는 5배로 확대됩니다.</p>
+            <ul>
+              <li><strong>전제 조건:</strong> 만 38세, 수도권 도심 출퇴근 및 아파트 지하주차장 상시 이용, 차량기준가액 9,788만 원, 대인배상Ⅱ 무한 고정, 대물배상 한도만 2억 원 vs 10억 원(일부 보험사 외제차·전기차 특약 20억 원) 비교.</li>
+            </ul>
+            <div class="table-wrap">
+              <table>
+                <caption>시뮬레이션 2: 대물배상 2억 원 대 10억 원 설정 시 추가 비용 구조 및 사고 시 배상 한도 비교</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">비교 항목</th>
+                    <th scope="col">대물배상 2억 원 설정</th>
+                    <th scope="col">대물배상 10억 원 설정 (권장)</th>
+                    <th scope="col">핵심 차이 및 화재안심보험 구분</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>상대 보험료 지수 차이</td>
+                    <td><strong>100.0</strong> (기본)</td>
+                    <td><strong>약 100.5 ~ 101.5</strong> (통상 월 수백~수천 원 내외 추가)</td>
+                    <td>가입자 절반 이상(2025년 기준 51.0%)이 10억 원 이상 선택 / 원 단위 차액은 <span class="check-note">[직접 확인 필요: 손해보험사 다이렉트 견적 비교]</span></td>
+                  </tr>
+                  <tr>
+                    <td>고가 수입차·다중 추돌<br />(총 대물 손해 3.8억 원 가정)</td>
+                    <td>2억 원 보장 / <strong>1.8억 원 차주 직접 배상</strong></td>
+                    <td><strong>3.8억 원 전액 보장</strong> (잔여 한도 6.2억 원)</td>
+                    <td>고출력 전기차·수입차·영업손실·대차료 합산 시 2억 원 초과 빈번</td>
+                  </tr>
+                  <tr>
+                    <td>주행 중 시설물·상가 돌진<br />(총 재물 손해 6.5억 원 가정)</td>
+                    <td>2억 원 보장 / <strong>4.5억 원 차주 직접 배상</strong></td>
+                    <td><strong>6.5억 원 전액 보장</strong></td>
+                    <td>주행 중 사고는 전기자동차 화재안심보험 대상이 아니므로 대물 한도가 유일한 방패</td>
+                  </tr>
+                  <tr>
+                    <td>주차·충전 중 제3자 화재<br />(피해액 30억 원 가정)</td>
+                    <td>자동차보험 2억 원 + 화재안심보험 연동</td>
+                    <td>자동차보험 10억 원 + 화재안심보험 연동</td>
+                    <td>최초 등록 10년 이내 주차·충전 중 제3자 대물피해는 화재안심보험이 사고당 최대 150억 원까지 커버</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="sim-card">
+            <h3><span class="badge">시뮬레이션 3</span> 3대 할인 특약 조합 효과 및 자차 자기부담금·200만 원 할증 분기점</h3>
+            <p>마일리지(연 5,000km 이하)·안전운전 점수(UBI)·첨단안전장치 특약을 중복 결합하면 특약 적용 전 대비 체감 보험료 지수가 약 50~62 구간까지 내려가며, 자차 수리 시에는 수리비 30만 원 이하 자비 처리 및 200만 원 할증 기준선 관리가 손실을 줄입니다.</p>
+            <ul>
+              <li><strong>전제 조건:</strong> 다이렉트 가입 기준 특약 미적용 보험료 지수 <code>100.0</code>, 연 주행거리 5,000km 이하, 티맵 안전운전 95점대(UBI 1종 택1), GV60 마그마 기본 첨단안전장치 장착, 자차 자기부담금 20%(최소 20만~최고 50만 원) 및 물적사고 할증기준금액 200만 원 가입.</li>
+            </ul>
+            <div class="table-wrap">
+              <table>
+                <caption>시뮬레이션 3-A: 3대 주요 할인 특약 단계별 누적 적용 시 상대 보험료 지수 변화</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">적용 단계</th>
+                    <th scope="col">적용 특약 및 공시 할인율 범위</th>
+                    <th scope="col">산출 가정 중위 할인율</th>
+                    <th scope="col">누적 상대 지수 (곱연산 모델)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>0단계 (기준)</td>
+                    <td>운전자·연령 한정 반영, 생활·장치·주행 특약 미가입</td>
+                    <td>-</td>
+                    <td><strong>100.0</strong></td>
+                  </tr>
+                  <tr>
+                    <td>1단계 (장치)</td>
+                    <td>첨단안전장치(전방충돌+차로이탈 등, 약 0.1~24.1%)</td>
+                    <td>약 10% 적용 가정</td>
+                    <td><strong>90.0</strong> (100.0 × 0.90)</td>
+                  </tr>
+                  <tr>
+                    <td>2단계 (UBI)</td>
+                    <td>티맵 안전운전 점수 95점대(약 15~27%대, 1개만 선택)</td>
+                    <td>약 20% 적용 가정</td>
+                    <td><strong>72.0</strong> (90.0 × 0.80)</td>
+                  </tr>
+                  <tr>
+                    <td>3단계 (주행)</td>
+                    <td>마일리지 연 5,000km 이하(약 23~30.1% 사후 환급)</td>
+                    <td>약 26% 환급 가정</td>
+                    <td><strong>53.3</strong> (72.0 × 0.74, 최종 체감)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <caption>시뮬레이션 3-B: 자차 자기부담금(20%, 20만~50만 원) 및 물적사고 할증기준(200만 원) 분기점 사례</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">가상 수리 시나리오 (GV60 마그마)</th>
+                    <th scope="col">총 수리비</th>
+                    <th scope="col">차주 자기부담금</th>
+                    <th scope="col">보험사 지급액</th>
+                    <th scope="col">사고점수·건수 영향 및 실무 판단</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>사례 ① 경미한 휠·범퍼 긁힘</td>
+                    <td>40만 원</td>
+                    <td><strong>20만 원</strong> (최소 한도)</td>
+                    <td>20만 원</td>
+                    <td>점수 0.5점이나 직전 1년 사고 1건 잡혀 3년 무사고 할인 상실 → <strong>자비 처리 유리</strong></td>
+                  </tr>
+                  <tr>
+                    <td>사례 ② 범퍼 교체 + ADAS 센서 보정</td>
+                    <td>180만 원</td>
+                    <td><strong>36만 원</strong> (수리비의 20%)</td>
+                    <td>144만 원</td>
+                    <td>200만 원 이하라 점수 0.5점(등급 유지)이나 사고건수 요율 할증 가능 → <strong>갱신 전 환입 비교</strong></td>
+                  </tr>
+                  <tr>
+                    <td>사례 ③ 하부 충격·서스펜션·타이어 손상</td>
+                    <td>350만 원</td>
+                    <td><strong>50만 원</strong> (최대 한도)</td>
+                    <td>300만 원</td>
+                    <td>200만 원 초과로 점수 1.0점(1등급 할증) + 건수 할증 → 본인 부담 상한 50만 원이므로 <strong>자차 청구 유리</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="sec-faq">
+          <h2>6. 자주 묻는 질문 (FAQ)</h2>
+
+          <div class="faq-item">
+            <h3>제네시스 GV60 마그마 보험료가 일반 GV60보다 비싼 이유는 무엇인가요?</h3>
+            <p>제네시스 GV60 마그마는 차량기준가액이 9,657만 원에서 9,788만 원 이상(옵션 추가 시 1억 원 초과 가능)으로 일반 GV60보다 높아 자기차량손해 기본보험료가 상승하며, 합산 최고출력 448kW(부스트 478kW) 고성능 전용 부품과 광폭 21인치 타이어·전자제어 서스펜션·ADAS 센서 보정 비용으로 사고 1건당 평균 손해액 부담이 크기 때문입니다.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>제네시스 GV60 마그마의 보험개발원 차량모델등급은 몇 등급인가요?</h3>
+            <p>제네시스 GV60 마그마의 세부 모델별 차량모델등급은 2026년 1월 출시 이후 손해율 반영 및 분기별 공시에 따라 변동되므로 <strong>[직접 확인 필요: 보험개발원 차량모델등급 조회]</strong>를 통해 확인해야 합니다. 차량모델등급은 1등급부터 26등급까지 나뉘며, 등급이 높을수록 자차 보험료가 낮아집니다.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>전기자동차 화재안심보험이 시행되면 대물배상 10억 원 특약은 줄여도 되나요?</h3>
+            <p>아니요, 전기자동차 화재안심보험이 시행되더라도 대물배상 10억 원 이상 특약은 유지해야 합니다. 2026년 7월 시행된 전기자동차 화재안심보험은 최초 등록 후 10년 이내 전기차의 주차·충전 중 화재로 인한 제3자 대물피해(사고당 최대 150억 원)만 보장하므로, 주행 중 다중 추돌이나 고가 수입차 파손·인명피해·자차 손해는 기존 자동차보험 대물배상 한도로 방어해야 합니다.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>GV60 마그마 배터리 파손 시 자차보험만으로 교체 비용을 100% 보상받나요?</h3>
+            <p>일반 자기차량손해 담보만으로는 구동용 배터리 교체 시 사용 연한에 따른 감가상각 금액이 공제되어 차주 본인 부담금이 발생합니다. 84.0kWh 고전압 배터리 파손 시 감가상각 없이 새 부품 가격을 보상받으려면 <strong>전기차 배터리 신품가액(전액) 보상 특약</strong>에 별도 가입해야 하며, 총수리비가 차량 보험가액을 넘으면 보험가액 한도 내에서 지급됩니다.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>부모님과 공동명의로 지분을 99대 1로 나누면 보험료가 더 저렴해지나요?</h3>
+            <p>자동차등록원부상 공동명의 지분 비율(99대 1 또는 50대 50) 자체는 보험료를 낮추지 않으며, 보험계약상 <strong>기명피보험자 1인</strong>을 무사고 경력이 풍부한 부모님으로 지정해야 보험료가 절감됩니다. 또한 함께 운전하는 자녀나 배우자는 가입경력인정자(종피보험자, 최대 2명)로 별도 등록해야 향후 본인 단독 명의 가입 시 최대 3년의 가입·무사고 경력을 인정받을 수 있습니다.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>자차 수리비가 200만 원 이하이면 다음 해 보험료 할증이 전혀 없나요?</h3>
+            <p>물적사고 할증기준금액 200만 원 이하의 자차 사고라도 다음 해 갱신 보험료가 인상될 수 있습니다. 지급 보험금이 200만 원 이하이면 사고점수 0.5점이 부여되어 등급 할증(1점 기준)은 유예되지만, 사고 크기와 무관하게 직전 1년·3년 사고 건수를 반영하는 <strong>사고건수별 특성요율 할증</strong>과 무사고 할인 혜택 상실이 동시에 적용되기 때문입니다.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>가족이나 지인이 오늘 당장 내 GV60 마그마를 운전하려면 특약 변경 시 효력이 바로 생기나요?</h3>
+            <p>일반적인 운전자 범위 변경이나 단기운전자확대특약은 변경 신청 및 차액 보험료를 납입한 <strong>당일 24시(다음 날 0시)</strong>부터 보장이 개시되므로 당일 즉시 운전 시 무보험 상태가 됩니다. 오늘 당장 다른 사람이 운전해야 한다면 실시간 임시운전자특약을 지원하는지 확인하거나, 운전자가 직접 가입 즉시 효력이 발생하는 원데이자동차보험을 이용해야 합니다.</p>
+          </div>
+        </section>
+      </article>
     </main>
-  </body>
+
+    <footer class="page-footer">
+      <p><strong>참고 기준 및 공식 출처 안내:</strong> 자동차손해배상 보장법 및 동법 시행규칙, 금융위원회·금융감독원 자동차보험 경력인정기준 및 부정수급 개선 대책 보도자료, 금융감독원 자동차보험 표준약관 및 보험약관 개선방안, 보험개발원 차량모델등급 제도·참조순보험요율서·전기차 사고 분석 자료, 기후에너지환경부 전기자동차 화재안심보험 제도 안내, 제네시스 공식 GV60 마그마 제원 및 가격표.</p>
+      <p><strong>정보 고지 및 면책 안내:</strong> 본 문서는 <time datetime="2026-12-26" data-auto-date="latest">2026년 12월 26일</time> 기준으로 확인된 공적 제도와 약관 구조를 바탕으로 작성한 정보성 가이드입니다. 개별 손해보험사의 요율, 특약 중복 허용 여부, 세부 할인율 및 차량모델등급은 가입 시점과 개인 조건에 따라 달라지므로 최종 청약 전 보험사 약관 및 상품공시실을 반드시 확인하시기 바랍니다.</p>
+    </footer>
+  </div>
+</body>
 </html>
